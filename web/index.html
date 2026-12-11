@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Sniper Game: Operation Dustline</title>
 <meta name="claude:search" content="A first person shooter that runs in the browser, set in a low poly desert town. Play team deathmatch or survival waves against AI soldiers with a carbine, SMG, scoped sniper rifle, shotgun, grenades and killstreaks. Military style HUD with radar, killfeed and scoreboard, in the spirit of classic modern combat shooters.">
 <meta name="description" content="Sniper Game: Operation Dustline. A browser FPS with team deathmatch, survival waves, AI squads, a scoped sniper rifle and killstreaks.">
@@ -133,6 +135,86 @@ button{font-family:var(--f);cursor:pointer}
 #loading .lb i{display:block;height:100%;width:40%;background:var(--acc);animation:lb 1s ease-in-out infinite}
 @keyframes lb{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 #err{position:fixed;left:10px;bottom:10px;z-index:30;color:#ff8a80;font:500 12px monospace;max-width:70vw;white-space:pre-wrap;pointer-events:none}
+
+/* ---------- touch and small screens ---------- */
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html,body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#game{touch-action:none}
+#touchUI{position:fixed;inset:0;z-index:4;touch-action:none;user-select:none;-webkit-user-select:none}
+#tLook{position:absolute;inset:0;touch-action:none}
+.tb{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(10,14,11,.36);color:#eef3ea;touch-action:none;padding:0;font:700 9px var(--f);letter-spacing:1px;line-height:1.1;text-align:center;transition:background .08s,border-color .08s,opacity .15s}
+.tb svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.tb span{margin-top:2px;opacity:.9}
+.tb.on{background:rgba(166,216,110,.42);border-color:#a6d86e}
+.tb.fire{background:rgba(255,81,69,.3);border-color:rgba(255,130,120,.75)}
+.tb.fire svg{width:52%;height:52%}
+.tb.fire.on{background:rgba(255,81,69,.62)}
+.tb.gold{border-color:#ffd04d;color:#ffd04d;box-shadow:0 0 16px rgba(255,208,77,.55);background:rgba(40,30,0,.5)}
+.tb.off{opacity:.38}
+.tb.hide,#touchUI.dead .tb:not(#tbPause),#touchUI.dead #tStick{display:none}
+#tbPause{border-radius:10px;background:rgba(0,0,0,.4)}
+#tStick{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:rgba(10,14,11,.2);pointer-events:none;opacity:.55;transition:opacity .15s}
+#tStick.act{opacity:1}
+#tKnob{position:absolute;left:50%;top:50%;width:42%;height:42%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(235,242,230,.5);border:2px solid rgba(255,255,255,.75)}
+#tStick.sprint #tKnob{background:rgba(166,216,110,.85);border-color:#a6d86e}
+#tStick .run{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font:700 9px var(--f);letter-spacing:2px;opacity:.55;white-space:nowrap}
+#tStick.sprint .run{opacity:1;color:#a6d86e}
+#rotate{position:fixed;inset:0;z-index:30;background:#070a08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;font:700 18px var(--f);letter-spacing:4px}
+#rotate svg{width:72px;height:72px;stroke:#a6d86e;fill:none;stroke-width:2;stroke-linecap:round}
+#rotate small{font:500 13px var(--f);letter-spacing:1px;opacity:.7}
+body.touch #radar{left:calc(10px + var(--sl));top:calc(8px + var(--st));width:112px;height:112px}
+body.touch #topBar{top:calc(6px + var(--st));gap:6px;pointer-events:auto}
+body.touch .tscore{font-size:19px;min-width:42px;padding:2px 8px}
+body.touch #tMid{min-width:94px;padding:2px 8px}
+body.touch #tTime{font-size:16px}
+body.touch #tSub{font-size:8px;letter-spacing:2px}
+body.touch #killfeed{top:calc(128px + var(--st));left:calc(10px + var(--sl));right:auto;align-items:flex-start;gap:3px}
+body.touch .kf{font-size:11px;padding:2px 7px}
+body.touch .kf:nth-last-child(n+4){display:none}
+body.touch #ammoBox{top:calc(56px + var(--st));right:calc(12px + var(--sr));bottom:auto;pointer-events:auto;padding:3px 8px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:6px}
+body.touch #wName{font-size:9px;letter-spacing:1.5px}
+body.touch #wName::after{content:"SWAP";margin-left:6px;padding:0 3px;border:1px solid rgba(255,255,255,.35);border-radius:3px;opacity:.7;font-size:8px;letter-spacing:1px}
+body.touch #ammoRow{font-size:24px}
+body.touch #aRes{font-size:13px}
+body.touch #nadeRow{font-size:10px;margin-top:2px}
+body.touch #streakBox{left:calc(130px + var(--sl));top:calc(10px + var(--st));bottom:auto;flex-direction:row;gap:4px;pointer-events:auto}
+body.touch .stk{font-size:0;gap:0;letter-spacing:0}
+body.touch .stk .n{width:24px;height:24px;font-size:11px}
+body.touch #streakNow{display:none}
+body.touch #prompt{top:calc(50% + 62px);font-size:12px}
+body.touch #xpStack{top:calc(50% + 30px)}
+body.touch .xp{font-size:15px}
+body.touch .xp.lbl{font-size:11px}
+body.touch #banner{top:23%}
+body.touch #bannerT{font-size:21px;letter-spacing:4px}
+body.touch #bannerS{font-size:11px;letter-spacing:2px}
+body.touch #hpBar{bottom:calc(6px + var(--sb));width:150px}
+body.touch #enemyName{top:calc(50% + 24px);font-size:12px}
+body.touch #lockHint{display:none!important}
+body.touch #scoreboard{min-width:0;width:min(560px,92vw);padding:10px 14px;max-height:88vh;overflow:hidden}
+body.touch #scoreboard table{font-size:12px}
+body.touch #scoreboard td,body.touch #scoreboard th{padding:2px 6px}
+body.touch #deathScreen{top:16%}
+body.touch #dName{font-size:28px}
+body.touch #scopeInfo{bottom:calc(50% - 28vmin);right:calc(50% - 36vmin)}
+body.touch .dmg b{transform:scale(.7)}
+body.touch #nadeInd div{top:-110px}
+body.touch .kbOnly,body:not(.touch) .touchOnly{display:none}
+.opts.tog .opt{min-width:64px;flex:1 1 0;text-align:center;padding:7px 6px;font-size:12px}
+.panel .sect{margin:10px 0 5px}
+@media (max-width:900px),(max-height:540px){
+  #menu{flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:rgba(6,9,7,.86)}
+  .mLeft{width:100%;padding:calc(16px + var(--st)) calc(18px + var(--sr)) 10px calc(18px + var(--sl));overflow:visible}
+  .mRight{width:100%;margin:0;padding:0 calc(18px + var(--sr)) calc(24px + var(--sb)) calc(18px + var(--sl));justify-content:flex-start}
+  .logo{font-size:38px}.logo span{display:inline}.logo .l2{margin-left:12px}
+  .sub{margin:6px 0 8px}
+  .wgrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  #deploy{position:sticky;bottom:calc(8px + var(--sb));z-index:2}
+  .box{min-width:0;width:min(420px,92vw);padding:18px 18px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  .box h2{font-size:28px}.box p{margin-bottom:10px}
+  .stats{gap:6px;margin:10px 0 4px}.stat{padding:6px 4px}.stat b{font-size:20px}
+  .mbtn{padding:10px;margin-top:8px}
+}
 #lockHint{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:6;font:600 13px var(--f);letter-spacing:2px;background:rgba(0,0,0,.55);padding:6px 12px;pointer-events:none}
 </style>
 </head>
@@ -159,6 +241,25 @@ button{font-family:var(--f);cursor:pointer}
   </svg>
   <div id="scopeInfo"></div>
 </div>
+
+<div id="touchUI" class="hidden">
+  <div id="tLook"></div>
+  <div id="tStick"><div class="run">PUSH UP TO SPRINT</div><div id="tKnob"></div></div>
+  <button class="tb fire" id="tbFire" data-act="fire" aria-label="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg></button>
+  <button class="tb fire" id="tbFireL" data-act="fire" aria-label="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg></button>
+  <button class="tb" id="tbAds" data-act="ads" aria-label="Aim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.6"/></svg><span>AIM</span></button>
+  <button class="tb" id="tbJump" data-act="jump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg><span>JUMP</span></button>
+  <button class="tb" id="tbCrouch" data-act="crouch" aria-label="Crouch"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><span>CROUCH</span></button>
+  <button class="tb" id="tbReload" data-act="reload" aria-label="Reload"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg><span>RELOAD</span></button>
+  <button class="tb" id="tbNade" data-act="nade" aria-label="Frag grenade"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14.5" rx="5.5" ry="6"/><path d="M10 8.5h4M12 8.5V5.5h4"/></svg><span>FRAG</span></button>
+  <button class="tb" id="tbKnife" data-act="knife" aria-label="Knife"><svg viewBox="0 0 24 24"><path d="M5 19l8.5-8.5M13.5 10.5L19 4.5l.8.8-5.6 6M5 19l-1-1"/></svg><span>KNIFE</span></button>
+  <button class="tb hide" id="tbBreath" data-act="breath" aria-label="Hold breath"><span>HOLD<br>BREATH</span></button>
+  <button class="tb hide" id="tbZoom" data-act="zoom" aria-label="Scope zoom"><span>ZOOM</span></button>
+  <button class="tb gold hide" id="tbStreak" data-act="streak" aria-label="Call in killstreak"><span>CALL<br>IN</span></button>
+  <button class="tb" id="tbPause" data-act="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+</div>
+<div id="rotate" class="hidden"><svg viewBox="0 0 48 48"><rect x="14" y="6" width="20" height="36" rx="3"/><path d="M5 30a19 19 0 0 0 13 13M43 18A19 19 0 0 0 30 5"/></svg><div>ROTATE TO LANDSCAPE</div><small>The game plays sideways on phones.</small></div>
+<div id="saProbe" style="position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)"></div>
 
 <div id="hud" class="hidden">
   <canvas id="radar" width="200" height="200"></canvas>
@@ -205,11 +306,31 @@ button{font-family:var(--f);cursor:pointer}
   <div class="mRight">
     <div class="panel">
       <h4>SETTINGS</h4>
-      <div class="slider"><label>MOUSE SENSITIVITY <span id="vSens"></span></label><input id="sSens" type="range" min="0.2" max="3" step="0.05"></div>
+      <div class="slider kbOnly"><label>MOUSE SENSITIVITY <span id="vSens"></span></label><input id="sSens" type="range" min="0.2" max="3" step="0.05"></div>
       <div class="slider"><label>FIELD OF VIEW <span id="vFov"></span></label><input id="sFov" type="range" min="65" max="100" step="1"></div>
       <div class="slider"><label>VOLUME <span id="vVol"></span></label><input id="sVol" type="range" min="0" max="1" step="0.05"></div>
+      <div class="slider touchOnly"><label>TOUCH LOOK SENSITIVITY <span id="vTsens"></span></label><input id="sTsens" type="range" min="0.3" max="3" step="0.05"></div>
+      <div class="sect">GRAPHICS</div>
+      <div class="opts tog" id="optQual"><button class="opt" data-v="low">LOW</button><button class="opt" data-v="med">MEDIUM</button><button class="opt" data-v="high">HIGH</button></div>
+      <div class="touchOnly">
+        <div class="sect">AIM ASSIST</div>
+        <div class="opts tog" id="optAssist"><button class="opt" data-v="on">ON</button><button class="opt" data-v="off">OFF</button></div>
+        <div class="sect">AUTO FIRE WHEN ON TARGET</div>
+        <div class="opts tog" id="optAuto"><button class="opt" data-v="on">ON</button><button class="opt" data-v="off">OFF</button></div>
+      </div>
     </div>
-    <div class="panel">
+    <div class="panel touchOnly">
+      <h4>TOUCH CONTROLS</h4>
+      <div class="ctl"><span>Move</span><kbd>LEFT THUMB</kbd></div>
+      <div class="ctl"><span>Sprint</span><kbd>PUSH STICK UP</kbd></div>
+      <div class="ctl"><span>Look around</span><kbd>DRAG RIGHT SIDE</kbd></div>
+      <div class="ctl"><span>Fire (drag it to aim while firing)</span><kbd>RED BUTTON</kbd></div>
+      <div class="ctl"><span>Aim down sights</span><kbd>TAP AIM</kbd></div>
+      <div class="ctl"><span>Frag grenade</span><kbd>HOLD TO COOK</kbd></div>
+      <div class="ctl"><span>Swap weapon</span><kbd>TAP AMMO</kbd></div>
+      <div class="ctl"><span>Scoreboard</span><kbd>HOLD SCORE BAR</kbd></div>
+    </div>
+    <div class="panel kbOnly">
       <h4>CONTROLS</h4>
       <div class="ctl"><span>Move</span><kbd>W A S D</kbd></div>
       <div class="ctl"><span>Fire / Aim down sights</span><kbd>L / R MOUSE</kbd></div>
@@ -227,7 +348,8 @@ button{font-family:var(--f);cursor:pointer}
 
 <div id="pauseMenu" class="overlay hidden"><div class="box">
   <h2>PAUSED</h2><p id="pauseHint">Match is on hold.</p>
-  <div class="slider"><label>MOUSE SENSITIVITY <span id="vSens2"></span></label><input id="sSens2" type="range" min="0.2" max="3" step="0.05"></div>
+  <div class="slider kbOnly"><label>MOUSE SENSITIVITY <span id="vSens2"></span></label><input id="sSens2" type="range" min="0.2" max="3" step="0.05"></div>
+  <div class="slider touchOnly"><label>TOUCH LOOK SENSITIVITY <span id="vTsens2"></span></label><input id="sTsens2" type="range" min="0.3" max="3" step="0.05"></div>
   <div class="slider"><label>VOLUME <span id="vVol2"></span></label><input id="sVol2" type="range" min="0" max="1" step="0.05"></div>
   <button class="mbtn pri" id="bResume">RESUME</button>
   <button class="mbtn" id="bRestart">RESTART MATCH</button>
@@ -283,7 +405,8 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('sg_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('sg_' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
 };
-const settings = { sens: store.get('sens', 1), fov: store.get('fov', 80), vol: store.get('vol', 0.7) };
+const IS_TOUCH = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints > 0 && !(window.matchMedia && matchMedia('(pointer: fine)').matches));
+const settings = { sens: store.get('sens', 1), fov: store.get('fov', IS_TOUCH ? 72 : 80), vol: store.get('vol', 0.7), tsens: store.get('tsens', 1), quality: store.get('quality', IS_TOUCH ? 'med' : 'high'), assist: store.get('assist', 'on'), autofire: store.get('autofire', 'on') };
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 
 // ============================ 2 RENDERER / SCENE ============================
@@ -324,6 +447,14 @@ Object.assign(sun.shadow.camera, { left: -78, right: 78, top: 78, bottom: -78, n
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.05;
 scene.add(sun); scene.add(sun.target);
+const QUALITY = { low: { pr: 0.85, shadow: 0 }, med: { pr: 1.25, shadow: 1024 }, high: { pr: 1.5, shadow: 2048 } };
+function applyQuality() {
+  const q = QUALITY[settings.quality] || QUALITY.high;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q.pr)); renderer.setSize(window.innerWidth, window.innerHeight);
+  sun.castShadow = q.shadow > 0;
+  if (q.shadow > 0 && sun.shadow.mapSize.x !== q.shadow) { sun.shadow.mapSize.set(q.shadow, q.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+}
+applyQuality();
 
 const skyMat = new THREE.ShaderMaterial({
   uniforms: { top: { value: new THREE.Color().setRGB(0.34, 0.55, 0.82) }, hor: { value: FOG_COLOR }, sunDir: { value: SUN_DIR } },
@@ -1312,7 +1443,7 @@ function damageActor(t, dmg, att, wid, head) {
   if (att && att !== t && att.team === t.team) return;
   t.health -= dmg; t.lastDamage = G.t;
   if (t.isPlayer) {
-    if (att && att !== t) addDmgIndicator(att.pos); sndHurt(); P.flinch += rand(0.012, 0.03) * (dmg / 20); $('hitFlash').style.opacity = Math.min(0.9, 0.25 + dmg / 60);
+    if (att && att !== t) addDmgIndicator(att.pos); sndHurt(); buzz(35); P.flinch += rand(0.012, 0.03) * (dmg / 20); $('hitFlash').style.opacity = Math.min(0.9, 0.25 + dmg / 60);
   } else {
     if (att && att !== t && att.alive) { t.target = att; t.lastSeen.copy(att.pos); t.lastSeenT = G.t; t.react = Math.min(t.react, 0.25); }
     if (att === P) t.lastPlayerDmgT = G.t;
@@ -1346,7 +1477,7 @@ function playerScoredKill(v, wid, head) {
   if (P.lastKiller === v) { pts += 50; xpPopup('+50', 'PAYBACK'); P.lastKiller = null; }
   P.lastKillT = G.t; P.score += pts; G.longest = Math.max(G.longest, d);
   P.streak++;
-  for (const s of STREAKS) if (P.streak === s.n && !P.streakUsed[s.id] && !P.ready.includes(s.id)) { P.ready.push(s.id); banner(s.name + ' READY', 'PRESS [4] TO CALL IT IN'); sndBeep(990, 3); }
+  for (const s of STREAKS) if (P.streak === s.n && !P.streakUsed[s.id] && !P.ready.includes(s.id)) { P.ready.push(s.id); banner(s.name + ' READY', T.on ? 'TAP CALL IN TO USE IT' : 'PRESS [4] TO CALL IT IN'); sndBeep(990, 3); }
   if (P.streak === 3 || P.streak === 5 || P.streak === 7 || P.streak === 10) xpPopup('', P.streak + ' KILL STREAK');
   updateStreakHUD();
 }
@@ -1374,6 +1505,7 @@ function startReload() {
   else { P.reloadDur = s.mag === 0 ? w.reloadEmpty : w.reload; P.reloadT = P.reloadDur; P.wasEmpty = s.mag === 0; }
 }
 function switchTo(i) {
+  if (T.on && i !== P.slot) P.adsHeld = false;
   if (i === P.slot && P.pendingSlot < 0) return; if (!P.alive || i < 0 || i >= P.slots.length) return;
   P.reloading = false; P.pendingSlot = i; P.switchT = 0.5; P.adsT = Math.min(P.adsT, 0.3); P.boltT = 0;
 }
@@ -1665,6 +1797,7 @@ function explode(x, y, z, owner, wid, radius, maxDmg) {
   sndExplosion({ x, y, z });
   const cd = camera.position.distanceTo(_v1.set(x, y, z)); P.shake = Math.max(P.shake, clamp(1.4 - cd / 25, 0, 1.4));
   if (cd < 12) $('whiteFlash').style.opacity = clamp(0.6 - cd / 25, 0, 0.6);
+  if (cd < 20 && !G.demo) buzz(60);
   for (const a of actors) {
     if (!a.alive || !a.active) continue;
     const cy = a.pos.y + 1.0; const d = Math.hypot(a.pos.x - x, cy - y, a.pos.z - z); if (d > radius) continue;
@@ -1767,7 +1900,7 @@ function updatePacks(dt) {
 // ============================ 14 HUD ============================
 const radarC = $('radar'), RC = radarC.getContext('2d');
 let hitT = 0; let flashT = 0; let vmKick = 0;
-function showHitmarker(kill) { const h = $('hitmarker'); h.classList.toggle('kill', kill); h.style.opacity = 1; hitT = kill ? 0.35 : 0.18; }
+function showHitmarker(kill) { if (kill) buzz(25); const h = $('hitmarker'); h.classList.toggle('kill', kill); h.style.opacity = 1; hitT = kill ? 0.35 : 0.18; }
 function xpPopup(pts, label) {
   const stack = $('xpStack'); if (stack.children.length > 6) stack.removeChild(stack.firstChild);
   const el = document.createElement('div'); el.className = 'xp' + (pts ? '' : ' lbl'); el.textContent = label ? (pts ? label + '  ' + pts : label) : pts; stack.appendChild(el); setTimeout(() => el.remove(), 1650);
@@ -1790,7 +1923,7 @@ function addKillfeed(k, v, wid, head) {
 }
 function updateStreakHUD() {
   const box = $('streakBox');
-  box.innerHTML = STREAKS.map((s) => { const st = P.ready.includes(s.id) ? 'ready' : P.streakUsed[s.id] ? 'done' : ''; return `<div class="stk ${st}"><div class="n">${s.n}</div>${s.name}${st === 'ready' ? '  [4]' : ''}</div>`; }).join('') + `<div id="streakNow">STREAK ${P.streak}</div>`;
+  box.innerHTML = STREAKS.map((s) => { const st = P.ready.includes(s.id) ? 'ready' : P.streakUsed[s.id] ? 'done' : ''; return `<div class="stk ${st}"><div class="n">${s.n}</div>${s.name}${st === 'ready' && !T.on ? '  [4]' : ''}</div>`; }).join('') + `<div id="streakNow">STREAK ${P.streak}</div>`;
 }
 let lastAmmo = '';
 function updateHUD(dt) {
@@ -1818,10 +1951,10 @@ function updateHUD(dt) {
   if (P.alive) {
     if (P.cookT >= 0) pr = 'COOKING GRENADE';
     else if (s.mag === 0 && s.res === 0 && P.slots.every((q) => q.mag === 0 && q.res === 0)) { pr = 'NO AMMO'; warn = true; }
-    else if (s.mag === 0 && !P.reloading) { pr = s.res > 0 ? 'PRESS [R] TO RELOAD' : 'NO AMMO  PRESS [2]'; warn = true; }
+    else if (s.mag === 0 && !P.reloading) { pr = s.res > 0 ? (T.on ? 'TAP RELOAD' : 'PRESS [R] TO RELOAD') : (T.on ? 'NO AMMO  TAP AMMO TO SWAP' : 'NO AMMO  PRESS [2]'); warn = true; }
     else if (s.mag <= Math.ceil(w.mag * 0.25) && !P.reloading && s.res > 0) { pr = 'LOW AMMO'; warn = true; }
     else if (P.reloading) pr = 'RELOADING';
-    if (w.scope && P.adsT > 0.92) pr = P.gasp > 0 ? 'CATCHING BREATH' : P.holdBreath ? 'HOLDING BREATH' : 'HOLD [SHIFT] TO STEADY';
+    if (w.scope && P.adsT > 0.92) pr = P.gasp > 0 ? 'CATCHING BREATH' : P.holdBreath ? 'HOLDING BREATH' : (T.on ? 'HOLD BREATH TO STEADY' : 'HOLD [SHIFT] TO STEADY');
   }
   const pe = $('prompt'); pe.textContent = pr; pe.classList.toggle('warn', warn);
   // banner
@@ -1925,7 +2058,7 @@ function startMatch() {
   }
   ['killfeed', 'xpStack', 'dmgRing'].forEach((id) => { $(id).innerHTML = ''; });
   $('deathScreen').classList.add('hidden'); $('endScreen').classList.add('hidden');
-  updateStreakHUD(); lastAmmo = '';
+  updateStreakHUD(); lastAmmo = ''; resetTouch(); P.adsHeld = false; P.trigger = false;
   G.state = 'playing'; showHUD(true);
 }
 function spawnPlayer(initial) {
@@ -1972,7 +2105,7 @@ function toMenu() {
   G.state = 'menu'; exitLock(); showHUD(false); $('pauseMenu').classList.add('hidden'); $('endScreen').classList.add('hidden'); $('deathScreen').classList.add('hidden'); $('menu').classList.remove('hidden'); $('lockHint').classList.add('hidden');
   P.alive = false; setupDemo();
 }
-function pauseGame(hint) { if (G.state !== 'playing') return; G.state = 'paused'; $('pauseMenu').classList.remove('hidden'); $('pauseHint').textContent = hint || 'Match is on hold.'; P.trigger = false; P.adsHeld = false; for (const k in keys) keys[k] = false; showScoreboard(false); }
+function pauseGame(hint) { if (G.state !== 'playing') return; G.state = 'paused'; $('pauseMenu').classList.remove('hidden'); $('pauseHint').textContent = hint || 'Match is on hold.'; P.trigger = false; P.adsHeld = false; for (const k in keys) keys[k] = false; resetTouch(); showScoreboard(false); }
 function resumeGame() { $('pauseMenu').classList.add('hidden'); G.state = 'playing'; requestLock(); }
 
 // --- player update
@@ -1989,18 +2122,19 @@ function updatePlayer(dt) {
   if (!wantCrouch && P.crouchT > 0.5 && collideAt(P.pos.x, P.pos.y, P.pos.z, P.radius, 1.8)) P.crouching = true;
   P.crouchT = damp(P.crouchT, P.crouching ? 1 : 0, 12, dt); P.curH = P.crouchT > 0.5 ? 1.2 : 1.8;
   // movement input
-  const fwd = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+  let fwd = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0), amag = 1;
+  if (T.on) { const m = Math.hypot(T.sx, T.sy); if (m > 0.12) { fwd = -T.sy; str = T.sx; amag = clamp((m - 0.12) / 0.7, 0.3, 1); } if (T.sprint && P.adsHeld) P.adsHeld = false; }
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
   let wx = fx * fwd + rx * str, wz = fz * fwd + rz * str; const wl = Math.hypot(wx, wz); if (wl > 0) { wx /= wl; wz /= wl; }
-  const canSprint = keys.ShiftLeft || keys.ShiftRight;
+  const canSprint = keys.ShiftLeft || keys.ShiftRight || T.sprint;
   P.sprinting = canSprint && fwd > 0 && P.onGround && !P.adsHeld && P.stam > (P.sprinting ? 0 : 1) && P.cookT < 0 && P.meleeT <= 0 && !(P.reloading && w.mode === 'pump');
   if (P.sprinting) { P.crouching = false; P.stam -= dt; if (P.stam <= 0) { P.stam = 0; P.sprinting = false; } } else P.stam = Math.min(5, P.stam + dt * 1.2);
   if (P.sprinting) P.sprintOut = 0.18; else P.sprintOut = Math.max(0, (P.sprintOut || 0) - dt);
-  let speed = 5.0 * w.move; if (P.crouchT > 0.5) speed = 2.5; if (P.sprinting) speed = 7.6 * w.move; if (P.adsT > 0.5) speed *= 0.6;
+  let speed = 5.0 * w.move; if (P.crouchT > 0.5) speed = 2.5; if (P.sprinting) speed = 7.6 * w.move; if (P.adsT > 0.5) speed *= 0.6; if (!P.sprinting) speed *= amag;
   const acc = P.onGround ? 14 : 2.5;
   P.vel.x = damp(P.vel.x, wx * speed, acc, dt); P.vel.z = damp(P.vel.z, wz * speed, acc, dt);
-  if (keys.Space && P.onGround && !P.jumpLatch) { P.vel.y = 7.0; P.onGround = false; P.crouching = false; P.jumpLatch = true; }
-  if (!keys.Space) P.jumpLatch = false;
+  if ((keys.Space || T.jump) && P.onGround && !P.jumpLatch) { P.vel.y = 7.0; P.onGround = false; P.crouching = false; P.jumpLatch = true; }
+  if (!keys.Space && !T.jump) P.jumpLatch = false;
   // separation from bots
   for (const o of actors) { if (o === P || !o.alive || !o.active) continue; const dx = P.pos.x - o.pos.x, dz = P.pos.z - o.pos.z, d2 = dx * dx + dz * dz; if (d2 < 0.5 && d2 > 0.0001 && Math.abs(P.pos.y - o.pos.y) < 1.5) { const d = Math.sqrt(d2); P.pos.x += dx / d * (0.71 - d) * 0.5; P.pos.z += dz / d * (0.71 - d) * 0.5; } }
   const wasGround = P.onGround;
@@ -2016,7 +2150,7 @@ function updatePlayer(dt) {
   // scope sway and breath
   const scoped = w.scope && P.adsT > 0.9;
   if (scoped) {
-    P.swayT += dt; const hb = (keys.ShiftLeft || keys.ShiftRight) && P.gasp <= 0 && P.breath > 0;
+    P.swayT += dt; const hb = (keys.ShiftLeft || keys.ShiftRight || T.breath) && P.gasp <= 0 && P.breath > 0;
     if (hb && !P.holdBreath) sndBreath(true); if (!hb && P.holdBreath && P.gasp <= 0) sndBreath(false);
     P.holdBreath = hb;
     if (hb) { P.breath -= dt; if (P.breath <= 0) { P.gasp = 2.2; P.holdBreath = false; sndBreath(false); } } else P.breath = Math.min(4.5, P.breath + dt * 0.9);
@@ -2024,6 +2158,7 @@ function updatePlayer(dt) {
     P.swY = damp(P.swY, (Math.sin(P.swayT * 0.83) + Math.sin(P.swayT * 2.1) * 0.3) * amp, 6, dt); P.swP = damp(P.swP, Math.sin(P.swayT * 1.6) * amp * 0.6, 6, dt);
   } else { P.swY = damp(P.swY, 0, 8, dt); P.swP = damp(P.swP, 0, 8, dt); P.holdBreath = false; P.breath = Math.min(4.5, P.breath + dt); }
   if (P.gasp > 0) P.gasp -= dt;
+  if (T.on) updateTouchAim(dt); else P.autoFire = false;
   updateWeapon(dt);
 }
 function updateWeapon(dt) {
@@ -2055,7 +2190,7 @@ function updateWeapon(dt) {
   const canAds = P.adsHeld && !P.sprinting && P.switchT <= 0 && P.meleeT <= 0 && P.cookT < 0 && !(P.reloading && w.scope);
   P.adsT = clamp(P.adsT + (canAds ? 1 : -1) * dt / w.adsTime, 0, 1);
   // fire
-  const want = w.mode === 'auto' ? P.trigger : P.triggerPressed;
+  const want = (w.mode === 'auto' ? P.trigger : P.triggerPressed) || P.autoFire;
   P.triggerPressed = false;
   if (want) {
     const ready = P.switchT <= 0 && P.meleeT <= 0 && P.cookT < 0 && !P.sprinting && P.sprintOut <= 0 && P.fireCD <= 0 && P.boltT <= 0 && P.throwT <= 0;
@@ -2149,6 +2284,7 @@ function updateDeathCam(dt) {
 
 // ============================ 16 INPUT ============================
 function requestLock() {
+  if (T.on) return;
   if (G.lockFallback) { $('lockHint').classList.remove('hidden'); return; }
   try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => onLockError()); } catch (e) { onLockError(); }
 }
@@ -2176,7 +2312,7 @@ window.addEventListener('keydown', (e) => {
     case 'KeyQ': switchTo(P.slot === 0 ? 1 : 0); break;
     case 'KeyC': P.crouching = !P.crouching; break;
     case 'KeyV': case 'KeyF': doMelee(); break;
-    case 'KeyG': if (P.nades > 0 && P.cookT < 0 && P.meleeT <= 0 && P.switchT <= 0) { P.cookT = 0; P.reloading = false; P.adsT = 0; sndClick(3400, 0.25, null, 0.03); } break;
+    case 'KeyG': startCook(); break;
     case 'Digit4': useStreak(); break;
     case 'Tab': showScoreboard(true); break;
   }
@@ -2184,17 +2320,17 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('keyup', (e) => {
   keys[e.code] = false;
   if (e.code === 'Tab') showScoreboard(false);
-  if (e.code === 'KeyG' && P.cookT >= 0 && P.alive && G.state === 'playing') { throwNade(P, null, P.cookT); P.nades--; P.cookT = -1; P.throwT = 0.45; sndSwish(); }
+  if (e.code === 'KeyG') releaseCook();
 });
 canvas.addEventListener('mousedown', (e) => {
-  if (G.state !== 'playing') return; audioInit();
+  if (G.state !== 'playing' || (T.on && performance.now() - T.lastTouch < 1200)) return; audioInit();
   if (!locked && !G.lockFallback) { requestLock(); return; }
   if (e.button === 0) { P.trigger = true; P.triggerPressed = true; } if (e.button === 2) P.adsHeld = true;
 });
-window.addEventListener('mouseup', (e) => { if (e.button === 0) P.trigger = false; if (e.button === 2) P.adsHeld = false; });
+window.addEventListener('mouseup', (e) => { if (T.on && performance.now() - T.lastTouch < 1200) return; if (e.button === 0) P.trigger = false; if (e.button === 2) P.adsHeld = false; });
 window.addEventListener('contextmenu', (e) => e.preventDefault());
 window.addEventListener('mousemove', (e) => {
-  if (G.state !== 'playing' || !P.alive) return; if (!locked && !G.lockFallback) return;
+  if (G.state !== 'playing' || !P.alive) return; if (!locked && !G.lockFallback) return; if (T.on && performance.now() - T.lastTouch < 1200) return;
   const k = 0.0022 * settings.sens * (camera.fov / settings.fov);
   const mx = clamp(e.movementX || 0, -300, 300), my = clamp(e.movementY || 0, -300, 300);
   P.yaw -= mx * k; P.pitch = clamp(P.pitch - my * k, -1.5, 1.5); vmSwX += mx * 0.6; vmSwY += my * 0.6;
@@ -2207,8 +2343,154 @@ window.addEventListener('wheel', (e) => {
 window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; P.trigger = false; P.adsHeld = false; if (G.state === 'playing' && G.lockFallback) pauseGame(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.state === 'playing') pauseGame(); });
 window.addEventListener('resize', () => {
+  if (T.on) layoutTouch();
   renderer.setSize(window.innerWidth, window.innerHeight); camera.aspect = vmCam.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); vmCam.updateProjectionMatrix();
 });
+
+// ============================ 16b TOUCH CONTROLS ============================
+const T = { on: false, stick: null, sx: 0, sy: 0, ox: 0, oy: 0, sprint: false, breath: false, jump: false, roles: new Map(), last: new Map(), btnEl: new Map(), fireN: 0, lastTouch: -1e9, u: 1, lookActive: 0, sa: { t: 0, r: 0, b: 0, l: 0 } };
+function buzz(ms) { if (!T.on) return; try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* vibration unsupported */ } }
+function readSafeArea() { const cs = getComputedStyle($('saProbe')); T.sa = { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 }; }
+function enableTouch() { if (T.on) return; T.on = true; document.body.classList.add('touch'); layoutTouch(); updateStreakHUD(); }
+// button layout: [anchor, x, y, size] in design pixels, scaled by T.u
+const TLAYOUT = { tbFire: ['r', 22, 74, 98], tbAds: ['r', 136, 18, 66], tbCrouch: ['r', 140, 112, 56], tbJump: ['r', 36, 192, 60], tbReload: ['r', 222, 24, 52], tbKnife: ['r', 212, 102, 50],
+  tbNade: ['r', 114, 196, 54], tbBreath: ['r', 286, 92, 66], tbZoom: ['r', 198, 184, 52], tbFireL: ['l', 24, 200, 62], tbStreak: ['l', 98, 206, 58], tbPause: ['tr', 12, 10, 40] };
+function layoutTouch() {
+  readSafeArea(); const W = window.innerWidth, H = window.innerHeight; const u = clamp(Math.min(H / 400, W / 760), 0.7, 1.35); T.u = u;
+  for (const id in TLAYOUT) {
+    const [a, x, y, sz] = TLAYOUT[id]; const el = $(id); const s = sz * u; el.style.width = s + 'px'; el.style.height = s + 'px';
+    el.style.left = el.style.right = el.style.top = el.style.bottom = '';
+    if (a === 'r') { el.style.right = `calc(var(--sr) + ${x * u}px)`; el.style.bottom = `calc(var(--sb) + ${y * u}px)`; }
+    else if (a === 'l') { el.style.left = `calc(var(--sl) + ${x * u}px)`; el.style.bottom = `calc(var(--sb) + ${y * u}px)`; }
+    else { el.style.right = `calc(var(--sr) + ${x * u}px)`; el.style.top = `calc(var(--st) + ${y * u}px)`; }
+  }
+  const st = $('tStick'); const ss = 124 * u; st.style.width = st.style.height = ss + 'px'; st.style.marginLeft = st.style.marginTop = -ss / 2 + 'px';
+  if (T.stick === null) resetStick();
+}
+function placeStick(x, y, kx, ky) { const st = $('tStick'); st.style.left = x + 'px'; st.style.top = y + 'px'; $('tKnob').style.transform = `translate(calc(-50% + ${kx}px), calc(-50% + ${ky}px))`; }
+function resetStick() { T.ox = T.sa.l + 104 * T.u; T.oy = window.innerHeight - T.sa.b - 98 * T.u; placeStick(T.ox, T.oy, 0, 0); $('tStick').classList.remove('act', 'sprint'); }
+function resetTouch() {
+  for (const el of T.btnEl.values()) el.classList.remove('on');
+  T.roles.clear(); T.last.clear(); T.btnEl.clear(); T.stick = null; T.sx = T.sy = 0; T.sprint = T.breath = T.jump = false; T.fireN = 0; P.autoFire = false;
+  if (T.on) resetStick();
+}
+function touchLook(dx, dy) {
+  if (!P.alive || G.state !== 'playing') return;
+  let k = 0.0042 * settings.tsens * (camera.fov / settings.fov);
+  if (settings.assist === 'on' && P.onTarget) k *= 0.55;
+  P.yaw -= dx * k; P.pitch = clamp(P.pitch - dy * k * 0.9, -1.5, 1.5); vmSwX += dx * 0.45; vmSwY += dy * 0.45; T.lookActive = 0.15;
+}
+function startCook() { if (P.alive && P.nades > 0 && P.cookT < 0 && P.meleeT <= 0 && P.switchT <= 0) { P.cookT = 0; P.reloading = false; P.adsT = 0; sndClick(3400, 0.25, null, 0.03); } }
+function releaseCook() { if (P.cookT >= 0 && P.alive && G.state === 'playing') { throwNade(P, null, P.cookT); P.nades--; P.cookT = -1; P.throwT = 0.45; sndSwish(); } }
+function toggleAds() { if (!P.alive) return; P.adsHeld = !P.adsHeld; if (P.adsHeld && settings.assist === 'on') P.snapT = 0.22; }
+const _ta = new THREE.Vector3();
+function updateTouchAim(dt) {
+  P.autoFire = false; P.onTarget = false; T.lookActive = Math.max(0, T.lookActive - dt); if (P.snapT > 0) P.snapT -= dt;
+  if (!P.alive) return;
+  const w = curW(); camera.updateMatrixWorld(); const f = _ta.set(0, 0, -1).applyQuaternion(camera.quaternion); const o = camera.position;
+  const r = hitscan(o.x, o.y, o.z, f.x, f.y, f.z, 300, P);
+  const range = w.scope ? 300 : w.mode === 'pump' ? 18 : w.fall[1] * 0.9;
+  if (r.actor) { P.onTarget = true; if (settings.autofire === 'on' && r.t <= range && !P.sprinting && (!w.scope || P.adsT > 0.9)) P.autoFire = true; }
+  if (settings.assist !== 'on') return;
+  const active = T.lookActive > 0 || Math.hypot(T.sx, T.sy) > 0.2 || P.trigger || P.snapT > 0;
+  if (!active) return;
+  const cone = P.snapT > 0 ? 0.16 : P.adsT > 0.5 ? 0.075 : 0.05;
+  let best = null, ba = cone;
+  for (const a of actors) {
+    if (!a.alive || !a.active || a.team === P.team) continue;
+    const cy = a.pos.y + chestY(a); const vx = a.pos.x - o.x, vy = cy - o.y, vz = a.pos.z - o.z; const d = Math.hypot(vx, vy, vz); if (d > 90 || d < 1) continue;
+    const ang = Math.acos(clamp((vx * f.x + vy * f.y + vz * f.z) / d, -1, 1));
+    if (ang < ba && !segBlocked(o.x, o.y, o.z, a.pos.x, cy, a.pos.z)) { ba = ang; best = a; }
+  }
+  if (!best) return;
+  const vx = best.pos.x - o.x, vy = best.pos.y + chestY(best) - o.y, vz = best.pos.z - o.z;
+  const a = 1 - Math.exp(-(P.snapT > 0 ? 14 : P.adsT > 0.5 ? 3.2 : 2) * dt);
+  P.yaw += angDiff(P.yaw, Math.atan2(-vx, -vz)) * a; P.pitch += (Math.atan2(vy, Math.hypot(vx, vz)) - P.pitch) * a * 0.8;
+}
+function syncTouchUI(portrait) {
+  const ui = $('touchUI'), playing = G.state === 'playing';
+  ui.classList.toggle('hidden', !playing); $('rotate').classList.toggle('hidden', !portrait);
+  if (!playing || !P.slots.length) return;
+  const w = curW(), s = curS(); const scoped = P.alive && w.scope && P.adsT > 0.9;
+  ui.classList.toggle('dead', !P.alive);
+  $('tbBreath').classList.toggle('hide', !scoped); $('tbZoom').classList.toggle('hide', !scoped); $('tbBreath').classList.toggle('on', T.breath || P.holdBreath);
+  $('tbStreak').classList.toggle('hide', !P.ready.length);
+  $('tbAds').classList.toggle('on', P.adsHeld); $('tbCrouch').classList.toggle('on', P.crouching);
+  $('tbReload').classList.toggle('off', s.mag >= w.mag || s.res <= 0); $('tbNade').classList.toggle('off', P.nades <= 0);
+  $('tbNade').classList.toggle('on', P.cookT >= 0);
+}
+const isTouchPtr = (e) => e.pointerType === 'touch' || e.pointerType === 'pen';
+window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') { T.lastTouch = performance.now(); enableTouch(); } }, true);
+$('tLook').addEventListener('pointerdown', (e) => {
+  if (G.state !== 'playing' || !isTouchPtr(e)) return; e.preventDefault(); audioInit(); T.lastTouch = performance.now();
+  if (e.clientX < window.innerWidth * 0.42 && T.stick === null) {
+    T.stick = e.pointerId; T.roles.set(e.pointerId, 'stick');
+    T.ox = clamp(e.clientX, T.sa.l + 62 * T.u, window.innerWidth * 0.42); T.oy = clamp(e.clientY, 70 * T.u, window.innerHeight - T.sa.b - 62 * T.u);
+    placeStick(T.ox, T.oy, 0, 0); $('tStick').classList.add('act');
+  } else { T.roles.set(e.pointerId, 'look'); T.last.set(e.pointerId, [e.clientX, e.clientY]); }
+  try { $('tLook').setPointerCapture(e.pointerId); } catch (err) { /* capture unsupported */ }
+});
+window.addEventListener('pointermove', (e) => {
+  const role = T.roles.get(e.pointerId); if (!role) return; T.lastTouch = performance.now();
+  if (role === 'stick') {
+    const R = 50 * T.u; let dx = e.clientX - T.ox, dy = e.clientY - T.oy; let d = Math.hypot(dx, dy);
+    if (d > R * 1.5) { const k = (d - R * 1.5) / d; T.ox = clamp(T.ox + dx * k, T.sa.l + 62 * T.u, window.innerWidth * 0.5); T.oy = clamp(T.oy + dy * k, 70 * T.u, window.innerHeight - T.sa.b - 62 * T.u); dx = e.clientX - T.ox; dy = e.clientY - T.oy; d = Math.hypot(dx, dy); }
+    if (d > R) { dx *= R / d; dy *= R / d; }
+    T.sx = dx / R; T.sy = dy / R; placeStick(T.ox, T.oy, dx, dy);
+    T.sprint = T.sy < -0.88 && Math.abs(T.sx) < 0.5; $('tStick').classList.toggle('sprint', T.sprint);
+  } else if (role === 'look' || role === 'fire') {
+    const lp = T.last.get(e.pointerId); if (!lp) return;
+    const dx = e.clientX - lp[0], dy = e.clientY - lp[1]; lp[0] = e.clientX; lp[1] = e.clientY; touchLook(dx, dy);
+  }
+}, { passive: true });
+function touchEnd(e) {
+  const role = T.roles.get(e.pointerId); const el = T.btnEl.get(e.pointerId); if (el) { el.classList.remove('on'); T.btnEl.delete(e.pointerId); }
+  if (!role) return; T.roles.delete(e.pointerId); T.last.delete(e.pointerId);
+  if (role === 'stick') { T.stick = null; T.sx = T.sy = 0; T.sprint = false; resetStick(); }
+  else if (role === 'fire') { T.fireN = Math.max(0, T.fireN - 1); if (T.fireN === 0) P.trigger = false; }
+  else if (role === 'nade') releaseCook();
+  else if (role === 'breath') T.breath = false;
+  else if (role === 'jump') T.jump = false;
+  else if (role === 'score') showScoreboard(false);
+}
+window.addEventListener('pointerup', touchEnd); window.addEventListener('pointercancel', touchEnd);
+for (const el of document.querySelectorAll('#touchUI .tb')) {
+  el.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); e.stopPropagation(); if (G.state !== 'playing') return; audioInit(); T.lastTouch = performance.now();
+    try { el.setPointerCapture(e.pointerId); } catch (err) { /* capture unsupported */ }
+    el.classList.add('on'); T.btnEl.set(e.pointerId, el); let role = 'tap';
+    switch (el.dataset.act) {
+      case 'fire': role = 'fire'; T.last.set(e.pointerId, [e.clientX, e.clientY]); T.fireN++; P.trigger = true; P.triggerPressed = true; break;
+      case 'ads': toggleAds(); break;
+      case 'jump': role = 'jump'; T.jump = true; break;
+      case 'crouch': P.crouching = !P.crouching; break;
+      case 'reload': startReload(); break;
+      case 'knife': doMelee(); break;
+      case 'nade': role = 'nade'; startCook(); break;
+      case 'breath': role = 'breath'; T.breath = true; break;
+      case 'zoom': P.zoom2 = !P.zoom2; break;
+      case 'streak': useStreak(); break;
+      case 'pause': pauseGame(); break;
+    }
+    T.roles.set(e.pointerId, role);
+  });
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+$('ammoBox').addEventListener('pointerdown', (e) => { if (!T.on || G.state !== 'playing') return; e.preventDefault(); switchTo(P.slot === 0 ? 1 : 0); });
+$('streakBox').addEventListener('pointerdown', (e) => { if (!T.on || G.state !== 'playing') return; e.preventDefault(); useStreak(); });
+$('topBar').addEventListener('pointerdown', (e) => { if (!T.on || G.state !== 'playing') return; e.preventDefault(); try { $('topBar').setPointerCapture(e.pointerId); } catch (err) { /* capture unsupported */ } T.roles.set(e.pointerId, 'score'); showScoreboard(true); });
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+document.addEventListener('dblclick', (e) => { if (T.on) e.preventDefault(); });
+function goFullscreen() {
+  if (!T.on) return; const d = document.documentElement; const fn = d.requestFullscreen || d.webkitRequestFullscreen; if (!fn) return;
+  try { const r = fn.call(d, { navigationUI: 'hide' }); if (r && r.then) r.then(() => { try { const o = screen.orientation; if (o && o.lock) o.lock('landscape').catch(() => {}); } catch (err) { /* orientation lock unsupported */ } }).catch(() => {}); } catch (err) { /* fullscreen refused */ }
+}
+function bindSet(id, key, apply) {
+  const box = $(id); const mark = () => { for (const c of box.querySelectorAll('.opt')) c.classList.toggle('sel', c.dataset.v === settings[key]); };
+  mark(); box.addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (!b) return; settings[key] = b.dataset.v; store.set(key, settings[key]); mark(); if (apply) apply(); });
+}
+bindSet('optQual', 'quality', applyQuality); bindSet('optAssist', 'assist'); bindSet('optAuto', 'autofire');
+if (IS_TOUCH) enableTouch();
 
 // menu wiring
 function bindOpts(id, key) {
@@ -2224,9 +2506,9 @@ function bindSlider(id, lbl, key, fmt, apply) {
 }
 function syncSliders() { for (const [id, lbl, key, fmt] of SL) { $(id).value = settings[key]; $(lbl).textContent = fmt(settings[key]); } }
 const fmtS = (v) => v.toFixed(2), fmtF = (v) => Math.round(v), fmtV = (v) => Math.round(v * 100) + '%';
-const SL = [['sSens', 'vSens', 'sens', fmtS], ['sFov', 'vFov', 'fov', fmtF], ['sVol', 'vVol', 'vol', fmtV], ['sSens2', 'vSens2', 'sens', fmtS], ['sVol2', 'vVol2', 'vol', fmtV]];
+const SL = [['sTsens', 'vTsens', 'tsens', fmtS], ['sTsens2', 'vTsens2', 'tsens', fmtS], ['sSens', 'vSens', 'sens', fmtS], ['sFov', 'vFov', 'fov', fmtF], ['sVol', 'vVol', 'vol', fmtV], ['sSens2', 'vSens2', 'sens', fmtS], ['sVol2', 'vVol2', 'vol', fmtV]];
 for (const [id, lbl, key, fmt] of SL) bindSlider(id, lbl, key, fmt, key === 'vol' ? setVolume : key === 'fov' ? () => { camera.fov = settings.fov; camera.updateProjectionMatrix(); } : null);
-$('deploy').addEventListener('click', () => { audioInit(); $('menu').classList.add('hidden'); startMatch(); requestLock(); });
+$('deploy').addEventListener('click', () => { audioInit(); $('menu').classList.add('hidden'); goFullscreen(); startMatch(); requestLock(); });
 $('bResume').addEventListener('click', () => { audioInit(); resumeGame(); });
 $('bRestart').addEventListener('click', () => { $('pauseMenu').classList.add('hidden'); startMatch(); requestLock(); });
 $('bQuit').addEventListener('click', () => toMenu());
@@ -2265,8 +2547,10 @@ function frame() {
   step(dt);
 }
 function step(dt) {
+  const portrait = T.on && window.innerHeight > window.innerWidth * 1.05 && (G.state === 'playing' || G.state === 'paused');
+  if (T.on) syncTouchUI(portrait);
   if (G.state === 'menu') { menuCam(dt); update(dt); }
-  else if (G.state === 'playing') update(dt);
+  else if (G.state === 'playing' && !portrait) update(dt);
   else if (G.state === 'over' || G.state === 'paused') { /* frozen */ }
   sky.position.copy(camera.position);
   renderer.clear();
@@ -2285,7 +2569,7 @@ function boot() {
   requestAnimationFrame(frame);
 }
 boot();
-window.SG = { get chopper() { return chopper; }, G, P, bots, actors, step, update, startMatch, setupDemo, explode, useStreak, colliders, findPath, WEAP, switchTo, camera };
+window.SG = { T, enableTouch, layoutTouch, settings, get chopper() { return chopper; }, G, P, bots, actors, step, update, startMatch, setupDemo, explode, useStreak, colliders, findPath, WEAP, switchTo, camera };
 </script>
 </body>
 </html>
